@@ -1,0 +1,19 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffc107;
+  outline-offset: 2px;
+}
