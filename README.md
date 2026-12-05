@@ -15,5 +15,5 @@ Abra o arquivo `index.html` no navegador. O Bootstrap é carregado por CDN,
 portanto é necessário ter internet.
 
 ## Estado atual
-Estrutura inicial da página, navbar e array com os quatro produtos.
-Cadastro, cards, busca, edição e exclusão ainda serão desenvolvidos.
+Formulário que pode ser mostrado ou ocultado, cards criados a partir do
+array, preço final, valores em reais e contadores. Cadastro, busca, edição e exclusão ainda serão desenvolvidos.
