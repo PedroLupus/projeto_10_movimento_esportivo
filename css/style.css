@@ -1,9 +1,17 @@
+:root {
+  --grafite: #14181f;
+  --laranja: #c2410c;
+  --claro: #f4f5f2;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
+  font-family: "Public Sans", Arial, sans-serif;
+  color: var(--grafite);
   display: flex;
   flex-direction: column;
 }
@@ -18,4 +26,45 @@ input:focus-visible,
 select:focus-visible {
   outline: 3px solid #ffc107;
   outline-offset: 2px;
+}
+
+.bg-light {
+  background-color: var(--claro) !important;
+}
+
+.fundo-grafite {
+  background-color: var(--grafite);
+}
+
+.faixa-topo,
+.selo-desconto,
+.btn-laranja {
+  background-color: var(--laranja);
+  color: #fff;
+}
+
+.btn-laranja:hover,
+.btn-laranja:disabled {
+  background-color: #9a3412;
+  border-color: #9a3412;
+  color: #fff;
+}
+
+.btn-outline-laranja {
+  border-color: var(--laranja);
+  color: var(--laranja);
+}
+
+.btn-outline-laranja:hover {
+  background-color: var(--laranja);
+  color: #fff;
+}
+
+.btn-outline-laranja:disabled {
+  border-color: var(--laranja);
+  color: var(--laranja);
+}
+
+.preco-final {
+  color: var(--laranja);
 }
