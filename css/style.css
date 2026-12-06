@@ -68,3 +68,7 @@ select:focus-visible {
 .preco-final {
   color: var(--laranja);
 }
+
+.modo-edicao {
+  border: 3px solid var(--laranja);
+}
