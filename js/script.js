@@ -11,6 +11,7 @@ const mensagemVazio = document.querySelector("#mensagemVazio");
 const totalProdutos = document.querySelector("#totalProdutos");
 const produtosExibidos = document.querySelector("#produtosExibidos");
 const totalBolas = document.querySelector("#totalBolas");
+<<<<<<< HEAD
 const mensagemGeral = document.querySelector("#mensagemGeral");
 const nomeProduto = document.querySelector("#nomeProduto");
 const categoriaProduto = document.querySelector("#categoriaProduto");
@@ -18,6 +19,8 @@ const modalidadeProduto = document.querySelector("#modalidadeProduto");
 const precoProduto = document.querySelector("#precoProduto");
 const descontoProduto = document.querySelector("#descontoProduto");
 let proximoId = 5;
+=======
+>>>>>>> fa07958a4d3d95c7f66d10131c993df1be461b43
 const formularioProduto = document.querySelector("#formularioProduto");
 const botaoFormulario = document.querySelector("#botaoFormulario");
 
@@ -96,7 +99,11 @@ function cadastrarProduto(evento) {
 }
 
 botaoFormulario.addEventListener("click", alternarFormulario);
+<<<<<<< HEAD
 formularioProduto.addEventListener("submit", cadastrarProduto);
+=======
+formularioProduto.addEventListener("submit", enviarFormulario);
+>>>>>>> fa07958a4d3d95c7f66d10131c993df1be461b43
 
 function calcularPrecoFinal(preco, desconto) {
   return preco - preco * desconto / 100;
