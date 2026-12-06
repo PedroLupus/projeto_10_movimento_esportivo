@@ -16,4 +16,5 @@ portanto é necessário ter internet.
 
 ## Estado atual
 Formulário que pode ser mostrado ou ocultado, cards criados a partir do
-array, preço final, valores em reais e contadores. Cadastro, busca, edição e exclusão ainda serão desenvolvidos.
+array, preço final, valores em reais, contadores, cadastro com validação,
+busca por nome e filtro por categoria. Edição e exclusão ainda serão desenvolvidos.

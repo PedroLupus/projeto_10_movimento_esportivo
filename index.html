@@ -90,6 +90,21 @@
         <div class="col-md-4"><p class="card card-body fw-bold mb-0" id="produtosExibidos"></p></div>
         <div class="col-md-4"><p class="card card-body fw-bold mb-0" id="totalBolas"></p></div>
       </div>
+      <div class="row g-3 mb-3">
+        <div class="col-md-8">
+          <label for="buscaProduto" class="form-label">Buscar pelo nome</label>
+          <input type="search" class="form-control" id="buscaProduto" placeholder="Digite o nome do produto">
+        </div>
+        <div class="col-md-4">
+          <label for="filtroCategoria" class="form-label">Filtrar por categoria</label>
+          <select class="form-select" id="filtroCategoria">
+            <option value="">Todas as categorias</option>
+            <option value="Bolas">Bolas</option>
+            <option value="Proteção">Proteção</option>
+            <option value="Treinamento">Treinamento</option>
+          </select>
+        </div>
+      </div>
       <p class="alert alert-warning d-none" id="mensagemVazio">Nenhum produto cadastrado no catálogo.</p>
       <div id="listaProdutos" class="row g-3"></div>
     </section>

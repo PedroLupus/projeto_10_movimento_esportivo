@@ -11,7 +11,6 @@ const mensagemVazio = document.querySelector("#mensagemVazio");
 const totalProdutos = document.querySelector("#totalProdutos");
 const produtosExibidos = document.querySelector("#produtosExibidos");
 const totalBolas = document.querySelector("#totalBolas");
-<<<<<<< HEAD
 const mensagemGeral = document.querySelector("#mensagemGeral");
 const nomeProduto = document.querySelector("#nomeProduto");
 const categoriaProduto = document.querySelector("#categoriaProduto");
@@ -19,8 +18,8 @@ const modalidadeProduto = document.querySelector("#modalidadeProduto");
 const precoProduto = document.querySelector("#precoProduto");
 const descontoProduto = document.querySelector("#descontoProduto");
 let proximoId = 5;
-=======
->>>>>>> fa07958a4d3d95c7f66d10131c993df1be461b43
+const buscaProduto = document.querySelector("#buscaProduto");
+const filtroCategoria = document.querySelector("#filtroCategoria");
 const formularioProduto = document.querySelector("#formularioProduto");
 const botaoFormulario = document.querySelector("#botaoFormulario");
 
@@ -99,11 +98,7 @@ function cadastrarProduto(evento) {
 }
 
 botaoFormulario.addEventListener("click", alternarFormulario);
-<<<<<<< HEAD
 formularioProduto.addEventListener("submit", cadastrarProduto);
-=======
-formularioProduto.addEventListener("submit", enviarFormulario);
->>>>>>> fa07958a4d3d95c7f66d10131c993df1be461b43
 
 function calcularPrecoFinal(preco, desconto) {
   return preco - preco * desconto / 100;
@@ -169,15 +164,32 @@ function atualizarContadores(quantidadeExibida) {
   totalBolas.textContent = "Bolas cadastradas: " + quantidadeBolas;
 }
 
+// Devolve uma nova lista, sem alterar o array original
+function filtrarProdutos() {
+  const termo = buscaProduto.value.trim().toLowerCase();
+  const categoria = filtroCategoria.value;
+
+  return produtos.filter(function (produto) {
+    const atendeNome = produto.nome.toLowerCase().includes(termo);
+    const atendeCategoria = categoria === "" || produto.categoria === categoria;
+    return atendeNome && atendeCategoria;
+  });
+}
+
 function exibirProdutos() {
+  const produtosFiltrados = filtrarProdutos();
   listaProdutos.textContent = "";
 
-  for (const produto of produtos) {
+  for (const produto of produtosFiltrados) {
     listaProdutos.append(criarCard(produto));
   }
 
-  mensagemVazio.classList.toggle("d-none", produtos.length > 0);
-  atualizarContadores(produtos.length);
+  mensagemVazio.textContent = produtos.length === 0 ? "Nenhum produto cadastrado no catálogo." : "Nenhum produto encontrado.";
+  mensagemVazio.classList.toggle("d-none", produtosFiltrados.length > 0);
+  atualizarContadores(produtosFiltrados.length);
 }
+
+buscaProduto.addEventListener("input", exibirProdutos);
+filtroCategoria.addEventListener("change", exibirProdutos);
 
 exibirProdutos();
