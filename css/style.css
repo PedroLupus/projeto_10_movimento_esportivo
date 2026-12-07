@@ -142,19 +142,25 @@ h2 { font-weight: 800; }
 }
 
 .capa {
-  height: 7rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 3.5rem;
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
 }
 
-.capa[data-categoria="Bolas"] { background: #ffedd5; }
-.capa[data-categoria="Bolas"]::before { content: "⚽"; }
-.capa[data-categoria="Proteção"] { background: #dbeafe; }
-.capa[data-categoria="Proteção"]::before { content: "🛡️"; }
-.capa[data-categoria="Treinamento"] { background: #dcfce7; }
-.capa[data-categoria="Treinamento"]::before { content: "🏋️"; }
+/* Foto padrão de cada categoria (usada por produtos sem foto própria).
+   Os produtos iniciais trocam essa foto pela deles, via script.js. */
+.capa[data-categoria="Bolas"] {
+  background-color: #ffedd5;
+  background-image: url("../img/foto-bola-futebol.jpg");
+}
+.capa[data-categoria="Proteção"] {
+  background-color: #dbeafe;
+  background-image: url("../img/joelheira-voleibol.jpg");
+}
+.capa[data-categoria="Treinamento"] {
+  background-color: #dcfce7;
+  background-image: url("../img/corda-treino.jpg");
+}
 
 .selo-desconto { font-size: 0.85rem; }
 

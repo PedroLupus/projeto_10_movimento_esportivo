@@ -1,9 +1,9 @@
 // Registros iniciais do catálogo (o preço final não é guardado no objeto)
 let produtos = [
-  { id: 1, nome: "Bola de futebol", categoria: "Bolas", modalidade: "Futebol", preco: 80, desconto: 25 },
-  { id: 2, nome: "Bola de vôlei", categoria: "Bolas", modalidade: "Vôlei", preco: 100, desconto: 10 },
-  { id: 3, nome: "Joelheira esportiva", categoria: "Proteção", modalidade: "Vôlei", preco: 40, desconto: 0 },
-  { id: 4, nome: "Corda de treino", categoria: "Treinamento", modalidade: "Condicionamento", preco: 20, desconto: 20 }
+  { id: 1, nome: "Bola de futebol", categoria: "Bolas", modalidade: "Futebol", preco: 80, desconto: 25, imagem: "img/foto-bola-futebol.jpg" },
+  { id: 2, nome: "Bola de vôlei", categoria: "Bolas", modalidade: "Vôlei", preco: 100, desconto: 10, imagem: "img/foto-bola-volei.jpg" },
+  { id: 3, nome: "Joelheira esportiva", categoria: "Proteção", modalidade: "Vôlei", preco: 40, desconto: 0, imagem: "img/joelheira-voleibol.jpg" },
+  { id: 4, nome: "Corda de treino", categoria: "Treinamento", modalidade: "Condicionamento", preco: 20, desconto: 20, imagem: "img/corda-treino.jpg" }
 ];
 
 const listaProdutos = document.querySelector("#listaProdutos");
@@ -234,6 +234,11 @@ function criarCard(produto) {
   const capa = criarElemento("div", "capa", "");
   capa.dataset.categoria = produto.categoria;
   capa.setAttribute("aria-hidden", "true");
+
+  // Produtos sem foto própria (cadastrados no formulário) usam a foto da categoria, definida no CSS
+  if (produto.imagem) {
+    capa.style.backgroundImage = "url(\"" + produto.imagem + "\")";
+  }
 
   if (produto.desconto > 0) {
     corpo.append(criarElemento("span", "badge selo-desconto align-self-start mb-2", produto.desconto + "% OFF"));
