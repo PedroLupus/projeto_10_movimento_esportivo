@@ -3,8 +3,8 @@
 Projeto final de Desenvolvimento Front-End II (IFPI - Campus São Raimundo Nonato).
 
 ## Integrantes
-- Nome do Integrante 1
-- Nome do Integrante 2
+- Pedro Henrique Costa Ribeiro Lopes
+- Lucas Ribeiro Paes Landim
 
 ## Objetivo
 Catálogo de página única para cadastrar e consultar produtos esportivos
@@ -14,7 +14,14 @@ nas categorias Bolas, Proteção e Treinamento.
 Abra o arquivo `index.html` no navegador. O Bootstrap é carregado por CDN,
 portanto é necessário ter internet.
 
-## Estado atual
-Formulário que pode ser mostrado ou ocultado, cards criados a partir do
-array, preço final, valores em reais, contadores, cadastro com validação,
-busca por nome e filtro por categoria. Edição e exclusão ainda serão desenvolvidos.
+## Funcionalidades
+- Mostrar ou ocultar o formulário
+- Cadastro de produtos com validação dos campos
+- Edição de produtos, com opção de cancelar
+- Exclusão de produtos, com confirmação
+- Busca por nome e filtro por categoria
+- Cálculo do preço final com desconto, em reais
+- Contadores de produtos cadastrados, exibidos e de bolas
+
+Os dados ficam apenas na memória: ao recarregar a página, o catálogo volta
+aos produtos iniciais.

@@ -72,3 +72,16 @@ select:focus-visible {
 .modo-edicao {
   border: 3px solid var(--laranja);
 }
+
+/* Mantém as cores enquanto o botão está pressionado */
+.btn.btn-laranja:active {
+  background-color: #9a3412;
+  border-color: #9a3412;
+  color: #fff;
+}
+
+.btn.btn-outline-laranja:active {
+  background-color: var(--laranja);
+  border-color: var(--laranja);
+  color: #fff;
+}
