@@ -1,15 +1,37 @@
-# Loja Movimento Esportivo
+<div align="center">
 
-Catálogo de produtos esportivos em página única, com cadastro, consulta,
-edição e exclusão.
+# 🏆 Loja Movimento Esportivo
 
-Projeto final de **Desenvolvimento Front-End II** (IFPI - Campus São Raimundo Nonato).
+**Catálogo de produtos esportivos em página única, com cadastro, consulta, edição e exclusão.**
 
-## Integrantes
-- Pedro Henrique Costa Ribeiro Lopes
-- Lucas Ribeiro Paes Landim
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Bootstrap](https://img.shields.io/badge/Bootstrap_5.3.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-## Funcionalidades
+⚽ Bolas &nbsp;•&nbsp; 🛡️ Proteção &nbsp;•&nbsp; 🏋️ Treinamento
+
+Projeto final de **Desenvolvimento Front-End II** · IFPI - Campus São Raimundo Nonato
+
+[Repositório](https://github.com/PedroLupus/projeto_10_movimento_esportivo): https://github.com/PedroLupus/projeto_10_movimento_esportivo
+
+</div>
+
+---
+
+## 👥 Integrantes e participação
+
+| Integrante | Participação |
+|---|---|
+| **Pedro Henrique Costa Ribeiro Lopes** | Estrutura inicial, cards, preços e contadores, busca e filtro, atualização do visual |
+| **Lucas Ribeiro Paes Landim** | Formulário, cadastro com validação, edição, exclusão e fotos dos produtos |
+| *Apoio de IA (Claude)* | README, estilo dos botões e proposta do novo visual |
+
+## 🎯 Campo e contador específicos
+- Campo específico: **Modalidade** (`modalidade`)
+- Contador específico: **Bolas cadastradas: N**
+
+## ✨ Funcionalidades
 - Cadastro de produtos com validação dos campos
 - Edição, com opção de cancelar
 - Exclusão, com janela de confirmação
@@ -18,14 +40,18 @@ Projeto final de **Desenvolvimento Front-End II** (IFPI - Campus São Raimundo N
 - Contadores de produtos cadastrados, exibidos e de bolas
 - Formulário que pode ser mostrado ou ocultado
 
-## Tecnologias
+## 🧩 Recursos do Bootstrap utilizados
+Navbar recolhível, container e grid, formulários, botões, cards, badges,
+alerts e modal. O Bootstrap é carregado por **CDN**, portanto depende de internet.
+
+## 🛠️ Tecnologias
 - HTML5
 - CSS3
 - JavaScript, com manipulação do DOM
 - Bootstrap 5.3.3 (via CDN)
 - Fonte Public Sans (Google Fonts)
 
-## Como executar
+## 🚀 Como executar
 1. Clone o repositório:
    ```bash
    git clone https://github.com/PedroLupus/projeto_10_movimento_esportivo.git
@@ -34,21 +60,43 @@ Projeto final de **Desenvolvimento Front-End II** (IFPI - Campus São Raimundo N
 
 É necessário ter internet para carregar o Bootstrap e a fonte.
 
-## Estrutura
+## 📁 Estrutura
 ```
 ├── index.html      # Estrutura da página
 ├── css/style.css   # Estilos
 ├── js/script.js    # Lógica do catálogo
+├── img/            # Fotos dos produtos
 └── README.md
 ```
 
-## Roteiro de demonstração
+## 🎬 Roteiro de demonstração
 1. Tente salvar o formulário vazio para ver a validação.
 2. Cadastre um produto com desconto e confira o preço final.
 3. Busque o produto pelo nome e filtre por categoria.
 4. Edite o produto e salve as alterações.
 5. Exclua o produto e confirme na janela.
 
-## Limitação
+## ⚠️ Limitação
 Os dados ficam apenas na memória: ao recarregar a página, o catálogo volta
 aos quatro produtos iniciais.
+
+## ✅ Roteiro de testes
+
+| Caso | Ação | Resultado esperado | Resultado observado |
+|---|---|---|---|
+| 1 | Abrir o sistema | 4 cards; total 4; exibidos 4; contador 2; sem aviso de lista vazia | |
+| 2 | Enviar o formulário vazio | Mensagens nos campos; nenhum cadastro | |
+| 3 | Preço −1 e desconto 101 | Dois erros junto aos campos; dados mantidos | |
+| 4 | Preço 0 e desconto 0; depois desconto 100 | Aceitos; com 100%, preço final R$ 0,00 | |
+| 5 | Cadastrar em Proteção ou Treinamento: preço 240, desconto 25 | ID 5; R$ 180,00; total 5; contador 2 | |
+| 6 | Buscar " BOLA " | Bola de futebol e Bola de vôlei | |
+| 7 | Manter a busca e escolher Proteção | Nenhum card; "Nenhum produto encontrado." | |
+| 8 | Limpar a busca e voltar para Todas | Lista completa, sem duplicados | |
+| 9 | Digitar um nome, ocultar e reabrir o formulário | Texto continua no campo | |
+| 10 | Editar um produto inicial e salvar | Modo de edição identificado; mesmo ID e quantidade | |
+| 11 | Editar o nome e cancelar | Dados originais mantidos | |
+| 12 | Excluir: cancelar e depois confirmar | Cancelar mantém; confirmar remove só aquele ID | |
+| 13 | Dois produtos com o mesmo nome: editar um e excluir o outro | Cada ação afeta só o ID escolhido | |
+| 14 | Com busca ativa, tirar um produto de Bolas; excluir um produto em edição | Contador diminui 1; edição termina e formulário limpa | |
+| 15 | Excluir todos e cadastrar outro | Contadores 0 e aviso; novo ID maior que os anteriores | |
+| 16 | 375 px e 1280 px, teclado, navbar e modal | Legível, acessível pelo teclado, sem rolagem horizontal | |
