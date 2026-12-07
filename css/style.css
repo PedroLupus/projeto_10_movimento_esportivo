@@ -85,3 +85,80 @@ select:focus-visible {
   border-color: var(--laranja);
   color: #fff;
 }
+
+/* ===== Visual ===== */
+html { scroll-padding-top: 5rem; }
+
+.navbar-brand { font-weight: 800; }
+header .navbar { border-bottom: 4px solid var(--laranja); }
+
+.destaque {
+  background: linear-gradient(120deg, var(--grafite) 45%, #7c2d12 80%, var(--laranja));
+  border-radius: 1.25rem;
+  box-shadow: 0 1rem 2rem rgba(20, 24, 31, 0.18);
+}
+
+.destaque h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+h2 { font-weight: 800; }
+
+.card {
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: 0 0.35rem 1.2rem rgba(20, 24, 31, 0.09);
+}
+
+.modo-edicao { border: 3px solid var(--laranja); }
+
+.btn { border-radius: 0.6rem; font-weight: 600; }
+
+.form-control,
+.form-select { border-radius: 0.6rem; }
+
+#totalProdutos,
+#produtosExibidos,
+#totalBolas { border-left: 5px solid var(--laranja); }
+
+#listaProdutos article {
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#listaProdutos article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.9rem 1.8rem rgba(20, 24, 31, 0.16);
+}
+
+.capa {
+  height: 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+}
+
+.capa[data-categoria="Bolas"] { background: #ffedd5; }
+.capa[data-categoria="Bolas"]::before { content: "⚽"; }
+.capa[data-categoria="Proteção"] { background: #dbeafe; }
+.capa[data-categoria="Proteção"]::before { content: "🛡️"; }
+.capa[data-categoria="Treinamento"] { background: #dcfce7; }
+.capa[data-categoria="Treinamento"]::before { content: "🏋️"; }
+
+.selo-desconto { font-size: 0.85rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #listaProdutos article { transition: none; }
+}

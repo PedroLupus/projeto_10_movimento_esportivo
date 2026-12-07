@@ -231,6 +231,9 @@ function criarCard(produto) {
   const coluna = criarElemento("div", "col-12 col-sm-6 col-lg-3", "");
   const card = criarElemento("article", "card h-100", "");
   const corpo = criarElemento("div", "card-body d-flex flex-column", "");
+  const capa = criarElemento("div", "capa", "");
+  capa.dataset.categoria = produto.categoria;
+  capa.setAttribute("aria-hidden", "true");
 
   if (produto.desconto > 0) {
     corpo.append(criarElemento("span", "badge selo-desconto align-self-start mb-2", produto.desconto + "% OFF"));
@@ -247,8 +250,8 @@ function criarCard(produto) {
     criarElemento("p", "preco-final fs-4 fw-bold mt-auto", "Preço final: " + formatarMoeda(precoFinal))
   );
 
-  const botaoEditar = criarElemento("button", "btn btn-outline-laranja mb-2", "Editar");
-  const botaoExcluir = criarElemento("button", "btn btn-laranja", "Excluir");
+  const botaoEditar = criarElemento("button", "btn btn-outline-laranja flex-fill", "Editar");
+  const botaoExcluir = criarElemento("button", "btn btn-outline-secondary flex-fill", "Excluir");
   botaoEditar.type = "button";
   botaoExcluir.type = "button";
   botaoEditar.addEventListener("click", function () {
@@ -257,9 +260,11 @@ function criarCard(produto) {
   botaoExcluir.addEventListener("click", function () {
     abrirModalExclusao(produto);
   });
-  corpo.append(botaoEditar, botaoExcluir);
+  const acoes = criarElemento("div", "d-flex gap-2", "");
+  acoes.append(botaoEditar, botaoExcluir);
+  corpo.append(acoes);
 
-  card.append(corpo);
+  card.append(capa, corpo);
   coluna.append(card);
   return coluna;
 }
